@@ -1,26 +1,141 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --bg: #edeeea;
+  --paper: #f7f7f3;
+  --paper-elevated: #fcfcfa;
+  --ink: #14181f;
+  --muted: #59616c;
+  --line: #cdd1ca;
+  --amber: #a85f08;
+  --glow: #e9a23b;
+  --amber-ink: #ffffff;
+  --amber-soft: color-mix(in srgb, var(--amber) 11%, transparent);
+  --serif: var(--font-instrument-serif), "Iowan Old Style", Georgia, serif;
+  --sans: var(--font-instrument-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    --bg: #0e1115;
+    --paper: #151a20;
+    --paper-elevated: #1a2129;
+    --ink: #eceae4;
+    --muted: #9ba4af;
+    --line: #2a323b;
+    --amber: #f2a93b;
+    --glow: #f2a93b;
+    --amber-ink: #14181f;
+    --amber-soft: color-mix(in srgb, var(--amber) 14%, transparent);
+    color-scheme: dark;
   }
 }
 
+:root[data-theme="dark"] {
+  --bg: #0e1115;
+  --paper: #151a20;
+  --paper-elevated: #1a2129;
+  --ink: #eceae4;
+  --muted: #9ba4af;
+  --line: #2a323b;
+  --amber: #f2a93b;
+  --glow: #f2a93b;
+  --amber-ink: #14181f;
+  --amber-soft: color-mix(in srgb, var(--amber) 14%, transparent);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--sans);
+  --font-serif: var(--serif);
+  --color-bg: var(--bg);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-amber: var(--amber);
+  --color-glow: var(--glow);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 2rem;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  position: relative;
+}
+
+/* Subtle archival paper grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"] body::before {
+  opacity: 0.035;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--glow) 32%, transparent);
+  color: var(--ink);
+}
+
+/* Ruled notebook card surface */
+.journal-note-surface {
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 27px,
+    color-mix(in srgb, var(--line) 48%, transparent) 28px
+  );
+  background-position: 0 18px;
+}
+
+/* Availability beacon pulse */
+@keyframes avail-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--glow) 65%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 9px transparent;
+  }
+}
+
+.avail-dot {
+  animation: avail-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .avail-dot {
+    animation: none;
+  }
 }
